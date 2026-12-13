@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: CanaryFlag Dashboards
+    orgId: 1
+    folder: CanaryFlag
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

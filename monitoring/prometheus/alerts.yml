@@ -1,0 +1,20 @@
+groups:
+  - name: canaryflag_alerts
+    rules:
+      - alert: CanaryFlagInstanceDown
+        expr: up{job="canaryflag"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "CanaryFlag service is unreachable"
+          description: "Prometheus cannot scrape CanaryFlag /metrics for more than 30 seconds."
+
+      - alert: CanaryFlagHighErrorRate
+        expr: sum(rate(canaryflag_errors_total[1m])) > 0.05
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated error rate in CanaryFlag"
+          description: "Application error rate exceeded 0.05 errors/sec over the last minute."

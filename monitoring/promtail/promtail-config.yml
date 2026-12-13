@@ -1,0 +1,30 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: canaryflag
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: canaryflag
+          service: canaryflag
+          owner: maksut-akgun
+          student_id: "20222022807"
+          __path__: /var/log/canaryflag/*.log
+    pipeline_stages:
+      - json:
+          expressions:
+            level: level
+            target: target
+            timestamp: timestamp
+      - labels:
+          level:
+          target:

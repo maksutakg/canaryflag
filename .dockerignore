@@ -1,0 +1,9 @@
+target
+.git
+.github
+monitoring
+scripts
+*.md
+*.docx
+.env
+screenshots
